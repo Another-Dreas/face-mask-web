@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Deteksi Masker Wajah</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="header">
+    <h1>Deteksi Masker Wajah</h1>
+    <p>Semua pemrosesan dilakukan di perangkat Anda. Video tidak dikirim ke server mana pun.</p>
+  </header>
+
+  <main class="kartu">
+    <div class="wadah-kamera">
+      <video id="video" autoplay playsinline muted></video>
+      <canvas id="kanvas"></canvas>
+      <div id="layar-awal" class="layar-awal">
+        <p>Tekan <strong>Mulai</strong> untuk mengaktifkan kamera</p>
+      </div>
+    </div>
+
+    <div class="kontrol">
+      <button id="tombol-mulai" class="tombol utama">Mulai</button>
+      <button id="tombol-henti" class="tombol sekunder" disabled>Hentikan</button>
+    </div>
+
+    <div class="status-bar">
+      <span id="status">Siap</span>
+      <span id="jumlah-wajah">0 wajah</span>
+    </div>
+  </main>
+
+  <section class="legenda">
+    <div><span class="titik hijau"></span>Bermasker dengan benar</div>
+    <div><span class="titik kuning"></span>Masker tidak benar</div>
+    <div><span class="titik merah"></span>Tidak bermasker</div>
+    <div><span class="titik abu"></span>Tidak pasti</div>
+  </section>
+
+  <footer>
+    <p>Pengujian untuk keperluan tugas. Hasil dapat berbeda tergantung kualitas kamera dan pencahayaan.</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
